@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sanjay Caters — Gallery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+
+  <style>
+    main { padding-top: 120px; }
+    .hero-gallery {
+      text-align: center;
+      background: radial-gradient(circle at top, #fff6ec, #fff);
+      padding: 40px 20px;
+    }
+    .hero-gallery h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: #b02626;
+      margin-bottom: 8px;
+    }
+    .hero-gallery p {
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto;
+      font-weight: 500;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .gallery-grid img,
+    .gallery-grid video {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .gallery-grid img:hover,
+    .gallery-grid video:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    video {
+      background: #000;
+    }
+
+    @media(max-width:600px) {
+      .gallery-grid img,
+      .gallery-grid video {
+        height: 180px;
+      }
+    }
+
+    /* Lightbox (for images only) */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.75);
+      z-index: 200;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .3s ease, visibility .3s ease;
+    }
+    .lightbox.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .lightbox img {
+      max-width: 92%;
+      max-height: 90%;
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    }
+    .lightbox button {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <div class="logo">SC</div>
+        <div class="brand-text">
+          <h1>Sanjay <span>Caters</span></h1>
+        </div>
+      </a>
+
+      <nav id="mainNav" class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="menu.html">Menu</a>
+        <a class="nav-link active" href="gallery.html">Gallery</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-gallery">
+      <h2>Our Gallery</h2>
+      <p>From beautiful wedding setups to live counters and events — here’s a glimpse of our work.</p>
+    </section>
+
+    <div class="gallery-grid">
+      <!-- IMAGES -->
+      <img src="s1.jpg" alt="Setup 1" class="gal-img">
+      <img src="s2.jpg" alt="Setup 2" class="gal-img">
+      <img src="s3.jpg" alt="Setup 3" class="gal-img">
+
+      <!-- VIDEOS -->
+      <video controls muted loop playsinline poster="s1.jpg">
+        <source src="sv1.mp4" type="video/mp4">
+      </video>
+      <video controls muted loop playsinline poster="s2.jpg">
+        <source src="sv2.mp4" type="video/mp4">
+      </video>
+      <video controls muted loop playsinline poster="s3.jpg">
+        <source src="sv3.mp4" type="video/mp4">
+      </video>
+      <video controls muted loop playsinline poster="s1.jpg">
+        <source src="sv4.mp4" type="video/mp4">
+      </video>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <button id="closeLB">✕</button>
+    <img id="lbImage" src="" alt="Preview">
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>© <span id="yr"></span> Sanjay Caters</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+
+    // Lightbox for images
+    const imgs = document.querySelectorAll('.gal-img');
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImage');
+    const closeBtn = document.getElementById('closeLB');
+
+    imgs.forEach(img => {
+      img.addEventListener('click', () => {
+        lightbox.classList.add('active');
+        lbImg.src = img.src;
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+      lbImg.src = "";
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+        lbImg.src = "";
+      }
+    });
+  </script>
+</body>
+</html>

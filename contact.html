@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Sanjay Caters</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+   <script defer src="script.js"></script>
+  
+
+</head>
+<body class="page page-contact">
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><div class="logo">SC</div><div class="brand-text"><h1>Sanjay <span>Caters</span></h1></div></a>
+
+      <nav id="mainNav" class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="menu.html">Menu</a>
+        <a class="nav-link" href="gallery.html">Gallery</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <h2 class="center reveal">Book Your Event</h2>
+        <p class="center muted reveal">Fill details and click the WhatsApp button — we'll reply quickly.</p>
+
+        <form id="contactForm" class="contact-form reveal">
+          <div class="row">
+            <label>Full name<input name="name" required></label>
+            <label>Phone<input name="phone" required pattern="[0-9]{10}" placeholder="10 digit"></label>
+          </div>
+
+          <div class="row">
+            <label>Date<input type="date" name="date" required></label>
+            <label>Guests<input name="guests" placeholder="e.g., 150"></label>
+          </div>
+
+          <label>Message<textarea name="message" rows="4" placeholder="Any special requests..."></textarea></label>
+
+          <div class="row actions">
+            <button type="submit" class="btn btn-primary">Send to WhatsApp</button>
+            <a id="quickWA" class="btn btn-ghost" href="#">Quick WhatsApp</a>
+          </div>
+          <p class="note">We open WhatsApp with your message — replace business number in <code>script.js</code>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row"><div>© <span id="yr"></span> Sanjay Caters</div><div></div></div>
+  </footer>
+
+</body>
+</html>

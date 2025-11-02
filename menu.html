@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sanjay Caters — Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+
+  <style>
+    main {
+      padding-top: 120px;
+      text-align: center;
+    }
+    .hero-menu {
+  background: radial-gradient(circle at top, #fff6ec, #fff);
+  padding: 30px 20px 40px;
+}
+
+    .hero-menu h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      color: #b02626;
+      margin-bottom: 10px;
+    }
+    .hero-menu p {
+      font-weight: 500;
+      color: #555;
+      margin: 0 auto 40px;
+      max-width: 600px;
+    }
+    .menu-choice {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .menu-card {
+      width: 260px;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      padding: 30px 10px;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(176,38,38,0.15);
+    }
+    .menu-card h3 {
+      color: #b02626;
+      margin-top: 10px;
+      font-size: 1.4rem;
+    }
+    .menu-card span {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<body class="page page-menu">
+
+  <!-- Header same as homepage -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">
+        <div class="logo">SC</div>
+        <div class="brand-text">
+          <h1>Sanjay <span>Caters</span></h1>
+        </div>
+      </a>
+
+      <nav id="mainNav" class="nav">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="menu.html">Menu</a>
+        <a class="nav-link" href="gallery.html">Gallery</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-menu">
+      <h2>Our Menus</h2>
+      <p>Choose your category to explore our handcrafted menu options — deliciously designed for every occasion.</p>
+      <div class="menu-choice">
+        <a href="veg-menu.html" class="menu-card">
+          <span>🥗</span>
+          <h3>Veg Menu</h3>
+          <p>Explore our variety of vegetarian delicacies — from starters to desserts.</p>
+        </a>
+        <a href="nonveg-menu.html" class="menu-card">
+          <span>🍗</span>
+          <h3>Non-Veg Menu</h3>
+          <p>Delight in our flavorful non-veg creations — cooked to perfection.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>© <span id="yr"></span> Sanjay Caters</div>
+    </div>
+  </footer>
+</body>
+</html>
