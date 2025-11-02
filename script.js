@@ -1,5 +1,5 @@
 // ---------- CONFIG: put owner's WhatsApp here (country code + number, no +) ----------
-const OWNER_WHATSAPP = '919999999999'; // <-- REPLACE with real owner number: e.g. 919812345678
+const OWNER_WHATSAPP = '9226194505'; // <-- REPLACE with real owner number: e.g. 919812345678
 
 // ---------- DOM ready ----------
 document.addEventListener('DOMContentLoaded', () => {
